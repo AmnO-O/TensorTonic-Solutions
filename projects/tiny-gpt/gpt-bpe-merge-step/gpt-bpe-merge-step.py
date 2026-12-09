@@ -2,6 +2,7 @@ def merge_most_frequent(ids: list, new_id: int) -> tuple:
     """
     Returns (pair, new_ids): the most frequent neighbouring pair and the list with it merged.
     """
+
     counts = {}
 
     for pair in zip(ids, ids[1:]):
@@ -13,13 +14,10 @@ def merge_most_frequent(ids: list, new_id: int) -> tuple:
     i = 0
 
     while i < len(ids):
-        if i < len(ids) - 1 and (ids[i], ids[i + 1]) == best_pair:
+        if i < len(ids) - 1 and best_pair[0] == ids[i] and best_pair[1] == ids[i + 1]:
             new_ids.append(new_id)
             i += 2
         else:
             new_ids.append(ids[i])
             i += 1
-
     return (best_pair, new_ids)
-
-    
